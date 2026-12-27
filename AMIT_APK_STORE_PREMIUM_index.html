@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b18">
+<title>AMIT APK STORE</title>
+<style>
+:root{--bg:#050907;--panel:#0d1711;--text:#f4fff6;--muted:#a7b9aa;--accent:#39ff14;--accent2:#13c95b;--danger:#ff5570;--line:#1d4729}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 75% 15%,#0b3d1d55,transparent 42%),linear-gradient(135deg,rgba(2,8,4,.94),rgba(3,13,7,.88));z-index:-2;pointer-events:none}
+#bgVideo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;display:none}
+header{position:sticky;top:0;z-index:5;background:rgba(3,10,6,.91);backdrop-filter:blur(16px);border-bottom:1px solid #39ff1460;padding:11px max(4%,calc((100% - 1220px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 5px 28px #0008}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}.brand img{width:46px;height:46px;border:1px solid #39ff1480;border-radius:14px;object-fit:cover;background:#102417;box-shadow:0 0 18px #39ff1430}.brand h1{font-size:clamp(15px,2vw,22px);margin:0;white-space:nowrap;font-weight:900;letter-spacing:.3px}.brand small{color:#a9c5ae;font-size:12px}
+button,.btn{border:1px solid #58ff3c55;border-radius:12px;padding:11px 16px;font-weight:800;cursor:pointer;color:#031006;background:linear-gradient(110deg,#39ff14,#14c95b);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 5px 18px #39ff1420;transition:transform .18s,filter .18s}button:hover,.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}button.secondary,.btn.secondary{background:#14251a;color:#eaffed;border-color:#31583a;box-shadow:none}button.danger{background:#9f2943;color:white;border-color:#ff5570}button:disabled{opacity:.5;cursor:not-allowed}
+main{width:min(1220px,92%);margin:25px auto 65px}.hero{position:relative;overflow:hidden;min-height:270px;padding:clamp(32px,6vw,68px) clamp(20px,5vw,60px);border:1px solid #39ff1466;border-radius:25px;background:radial-gradient(circle at 78% 45%,#20ef4b35,transparent 28%),linear-gradient(115deg,#06150b 0%,#0b2814 55%,#07110b 100%);text-align:left;box-shadow:0 20px 65px #0008,inset 0 0 45px #39ff140c}
+.hero:after{content:"ANDROID";position:absolute;right:3%;bottom:-24px;font-size:clamp(70px,15vw,180px);font-weight:1000;letter-spacing:-8px;color:#39ff140b;pointer-events:none}.hero h2{position:relative;z-index:1;font-size:clamp(29px,6vw,58px);line-height:1.05;max-width:720px;margin:0 0 14px;font-weight:1000;letter-spacing:-1.4px;text-transform:uppercase;text-shadow:0 4px 25px #0008}.hero h2:after{content:"";display:block;width:90px;height:4px;margin-top:18px;border-radius:5px;background:var(--accent);box-shadow:0 0 15px var(--accent)}.hero p{position:relative;z-index:1;color:#c9e6ce;margin:0;font-size:clamp(14px,2vw,18px)}.hero .hero-cta{position:relative;z-index:1;margin-top:24px}
+.search-wrap{margin:23px 0 5px;display:flex;gap:10px;align-items:center;background:#0c1710;border:1px solid #285a34;border-radius:14px;padding:7px 12px;box-shadow:0 8px 25px #0003}.search-wrap span{font-size:20px}.search-wrap input{border:0!important;background:transparent!important;padding:9px 4px!important;outline:none;box-shadow:none!important}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 15px;padding-bottom:10px;border-bottom:1px solid #1d4729}.section-head h2{margin:0;font-size:clamp(19px,3vw,24px);font-weight:900}.section-head h2:before{content:"✦";color:var(--accent);margin-right:9px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}.app-card,.panel{background:linear-gradient(145deg,rgba(16,31,20,.98),rgba(8,17,11,.98));border:1px solid #24472d;border-radius:18px;padding:17px;box-shadow:0 10px 30px #0004;transition:transform .2s,border-color .2s,box-shadow .2s}.app-card:hover{transform:translateY(-4px);border-color:#39ff1490;box-shadow:0 14px 35px #0006,0 0 20px #39ff1415}.app-card img{width:72px;height:72px;object-fit:cover;border-radius:17px;background:#17311d;border:1px solid #39ff1440}.app-card h3{margin:13px 0 5px;font-size:17px}.app-card p{color:var(--muted);font-size:14px;min-height:42px;white-space:pre-wrap}.meta{font-size:12px;color:#9fd5a8;margin:8px 0 14px}.app-card .btn{width:100%;border-radius:10px}.app-card .btn:before{content:"⬇"}
+footer{text-align:center;color:var(--muted);padding:26px;border-top:1px solid #21492c;background:#050b07}.support{margin-top:26px;text-align:center}.support .btn{min-width:190px}
+.hidden{display:none!important}.modal{position:fixed;inset:0;background:#000d;z-index:20;display:grid;place-items:center;padding:15px;overflow:auto}.modal-box{width:min(680px,100%);max-height:92vh;overflow:auto;background:#0c1710;border:1px solid #39ff1450;border-radius:20px;padding:20px;box-shadow:0 20px 70px #000b}.modal-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.modal h2{margin:0 0 15px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field.full{grid-column:1/-1}label{font-size:13px;color:#c5e8ca}input,textarea{width:100%;border:1px solid #31583a;border-radius:10px;background:#071009;color:white;padding:12px;font:inherit}input:focus,textarea:focus{outline:1px solid var(--accent);border-color:var(--accent)}textarea{min-height:85px;resize:vertical}.hint{font-size:12px;color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.admin-list{display:grid;gap:9px;margin-top:15px}.admin-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#14251a;padding:10px;border:1px solid #294c31;border-radius:12px}.admin-row span{overflow-wrap:anywhere}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#14251a;border:1px solid #39ff1470;padding:12px 18px;border-radius:12px;z-index:50;display:none;box-shadow:0 8px 30px #0008}
+@media(max-width:560px){header{padding:9px 3%}.brand{gap:7px}.brand img{width:39px;height:39px}.brand h1{font-size:13px}.brand small{font-size:10px}.header-actions{gap:5px!important}.header-actions button{padding:9px 10px;font-size:12px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero{padding:32px 19px;min-height:235px}.hero:after{font-size:82px;right:0}.section-head{align-items:flex-start}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.app-card{padding:12px}.app-card img{width:58px;height:58px}.app-card h3{font-size:15px}.app-card p{font-size:12px;min-height:45px}.app-card .btn{padding:10px 8px;font-size:12px}}
+</style>
+</head>
+<body>
+<video id="bgVideo" autoplay muted loop playsinline></video>
+<header>
+  <div class="brand"><img id="siteLogo" alt="Logo"><div><h1 id="siteName">AMIT APK STORE</h1><small id="tagline">Gaming Apps & More</small></div></div>
+  <div class="header-actions" style="display:flex;gap:8px;align-items:center"><button class="secondary" id="soundToggle" type="button">🔇 Sound</button><button class="secondary" id="adminOpen">⚙ Admin</button></div>
+</header>
+<main>
+  <section class="hero"><h2 id="heroTitle">DISCOVER PREMIUM ANDROID APPS</h2><p id="heroText">Fast • Safe • Easy Downloads</p><a class="btn hero-cta" href="#apps">EXPLORE APPS　➜</a></section>
+  <div class="search-wrap"><span>⌕</span><input id="appSearch" type="search" placeholder="Search apps or games..." aria-label="Search apps or games"></div>
+  <div class="section-head" id="apps"><h2>🔥 TRENDING APPS & GAMES</h2><span class="hint" id="appCount">Loading...</span></div>
+  <section class="grid" id="appGrid"><div class="panel">Apps load हो रहे हैं...</div></section>
+  <section class="support"><a class="btn hidden" id="supportBtn" target="_blank" rel="noopener">✈ Telegram Support</a></section>
+</main>
+<footer>© <span id="year"></span> <span id="footerName">AMIT APK STORE</span>. All rights reserved.</footer>
+
+<div class="modal hidden" id="loginModal">
+ <div class="modal-box" style="max-width:390px">
+  <div class="modal-top"><h2>Admin Login</h2><button class="secondary" data-close="loginModal">✕</button></div>
+  <div class="field"><label>Admin Email</label><input id="loginEmail" type="email" autocomplete="username" placeholder="Your Firebase admin email"></div>
+  <div class="field"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Firebase password"></div>
+  <button id="loginBtn" style="width:100%">Login</button><p class="hint">Firebase Authentication में बनाया हुआ Email और Password डालें।</p>
+ </div>
+</div>
+
+<div class="modal hidden" id="adminModal">
+ <div class="modal-box">
+  <div class="modal-top"><h2>Admin Dashboard</h2><button class="secondary" data-close="adminModal">✕</button></div>
+  <div class="actions"><button id="tabApps">APK Manager</button><button class="secondary" id="tabSettings">Website Settings</button><button class="secondary" id="logoutBtn">Logout</button></div>
+  <section id="appsPanel">
+   <h3>APK Details</h3><input type="hidden" id="editId">
+   <div class="form-grid">
+    <div class="field"><label>APK Name</label><input id="apkName" placeholder="App name"></div>
+    <div class="field"><label>APK Logo</label><input id="apkLogo" type="file" accept="image/*"></div>
+    <div class="field full"><label>Description</label><textarea id="apkDesc" placeholder="App details"></textarea></div>
+    <div class="field"><label>File Size (optional)</label><input id="apkSize" placeholder="e.g. 25 MB"></div>
+    <div class="field"><label>APK Download Link</label><input id="apkLink" type="url" placeholder="https://example.com/app.apk"></div>
+   </div>
+   <p class="hint">APK फाइल यहाँ अपलोड नहीं होगी। Download link डालें। Logo छोटा रखें (लगभग 150 KB से कम)।</p>
+   <div class="actions"><button id="saveApk">Save APK</button><button class="secondary" id="clearApk">Clear</button></div>
+   <h3>Published APKs</h3><div class="admin-list" id="adminApkList"></div>
+  </section>
+  <section id="settingsPanel" class="hidden">
+   <h3>Website Settings</h3>
+   <div class="form-grid">
+    <div class="field"><label>Website Name</label><input id="setName"></div>
+    <div class="field"><label>Tagline</label><input id="setTagline"></div>
+    <div class="field"><label>Website Logo</label><input id="setLogo" type="file" accept="image/*"></div>
+    <div class="field"><label>Hero Heading</label><input id="setHeroTitle"></div>
+    <div class="field full"><label>Hero Text</label><textarea id="setHeroText"></textarea></div>
+    <div class="field full"><label>Background Video URL</label><input id="setVideoUrl" type="url" placeholder="https://your-site.github.io/repo/background.mp4"><span class="hint">वीडियो को GitHub पर background.mp4 नाम से अपलोड करें। यहाँ उसका पूरा URL डालें; यह सेटिंग सभी visitors के लिए Firebase में सेव होगी।</span></div>
+    <div class="field full"><label>Telegram Username (सिर्फ username)</label><input id="setTelegram" placeholder="@YourUsername"></div>
+   </div>
+   <div class="actions"><button id="saveSettings">Save Settings</button><button class="secondary" id="removeVideo">Remove Background Video</button></div>
+  </section>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, getDoc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAdMk4tCj4jNceclguCDwSdedtIbIAzsBo",
+  authDomain: "amit-apk-store.firebaseapp.com",
+  projectId: "amit-apk-store",
+  storageBucket: "amit-apk-store.firebasestorage.app",
+  messagingSenderId: "86234578114",
+  appId: "1:86234578114:web:265a0bcf68150ad4fd4f5b",
+  measurementId: "G-78G1CL8X3Z"
+};
+const ADMIN_UID = "bOnm9evhzUdtcOrZIf12AR8PLcG2";
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const $ = id => document.getElementById(id);
+const defaults = {name:"AMIT APK STORE",tagline:"Gaming Apps & More",heroTitle:"DISCOVER PREMIUM ANDROID APPS",heroText:"Fast • Safe • Easy Downloads",logo:"",telegram:""};
+let settings = {...defaults};
+let apps = [];
+let editingLogo = "";
+let stopAppsListener = null;
+let stopSettingsListener = null;
+
+function toast(msg){$("toast").textContent=msg;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",3000)}
+function open(id){$(id).classList.remove("hidden")}
+function close(id){$(id).classList.add("hidden")}
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>close(b.dataset.close));
+function safeUrl(s){try{const u=new URL(s);return ["http:","https:"].includes(u.protocol)?u.href:""}catch{return ""}}
+function telegramUrl(s){let u=(s||"").trim().replace(/^@/,"").replace(/^https?:\/\/t\.me\//,"").replace(/^t\.me\//,"").replace(/\/.*$/,"");return /^[A-Za-z0-9_]{5,32}$/.test(u)?"https://t.me/"+u:""}
+function fallbackImage(){return "data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" rx="15" fill="#303854"/><text x="50%" y="58%" text-anchor="middle" font-size="20" fill="white">APK</text></svg>')}
+function applySettings(){
+ loadSharedVideo(settings.backgroundVideoUrl||"");
+ $("siteName").textContent=settings.name||defaults.name;$("footerName").textContent=settings.name||defaults.name;
+ $("tagline").textContent=settings.tagline||"";$("heroTitle").textContent=settings.heroTitle||"";$("heroText").textContent=settings.heroText||"";
+ $("siteLogo").src=settings.logo||fallbackImage();
+ const t=telegramUrl(settings.telegram);$("supportBtn").href=t;$("supportBtn").classList.toggle("hidden",!t);
+}
+function renderApps(){
+ const query=($("appSearch")?.value||"").trim().toLowerCase();
+ const visibleApps=apps.filter(a=>[a.name,a.desc,a.size].some(v=>(v||"").toLowerCase().includes(query)));
+ $("appGrid").innerHTML="";$("appCount").textContent=visibleApps.length+" apps";
+ if(!visibleApps.length){$("appGrid").innerHTML="<div class=\"panel\"><b>कोई APK नहीं मिला।</b><p class=\"hint\">Search बदलें या Admin Dashboard से APK जोड़ें।</p></div>";return}
+ visibleApps.forEach(a=>{
+  const card=document.createElement("article");card.className="app-card";
+  const img=document.createElement("img");img.src=a.logo||fallbackImage();img.alt="";
+  const h=document.createElement("h3");h.textContent=a.name||"";
+  const p=document.createElement("p");p.textContent=a.desc||"";
+  const m=document.createElement("div");m.className="meta";m.textContent=a.size||"";
+  const link=document.createElement("a");link.className="btn";link.textContent="⬇ Download";link.href=safeUrl(a.link)||"#";link.target="_blank";link.rel="noopener";
+  if(!safeUrl(a.link))link.addEventListener("click",e=>e.preventDefault());
+  card.append(img,h,p,m,link);$("appGrid").append(card);
+ });
+}
+$("appSearch")?.addEventListener("input",renderApps);
+function renderAdmin(){
+ $("adminApkList").innerHTML="";
+ if(!apps.length){$("adminApkList").textContent="अभी कोई APK नहीं है।";return}
+ apps.forEach(a=>{
+  const row=document.createElement("div");row.className="admin-row";
+  const name=document.createElement("span");name.textContent=a.name||"Untitled";
+  const actions=document.createElement("div");actions.className="actions";
+  const edit=document.createElement("button");edit.className="secondary";edit.textContent="Edit";
+  edit.onclick=()=>{$("editId").value=a.id;$("apkName").value=a.name||"";$("apkDesc").value=a.desc||"";$("apkSize").value=a.size||"";$("apkLink").value=a.link||"";editingLogo=a.logo||"";window.scrollTo({top:0,behavior:"smooth"});};
+  const del=document.createElement("button");del.className="danger";del.textContent="Delete";
+  del.onclick=async()=>{if(confirm("इस APK को हटाएं?")){try{await deleteDoc(doc(db,"apps",a.id));toast("APK हटा दिया गया।")}catch(e){toast("Delete नहीं हुआ: "+e.message)}}};
+  actions.append(edit,del);row.append(name,actions);$("adminApkList").append(row);
+ });
+}
+function listenToData(){
+ if(stopAppsListener)stopAppsListener();
+ if(stopSettingsListener)stopSettingsListener();
+ stopAppsListener=onSnapshot(collection(db,"apps"),snap=>{
+  apps=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  renderApps();renderAdmin();
+ },err=>{console.error(err);toast("Apps load नहीं हुए: "+err.message)});
+ stopSettingsListener=onSnapshot(doc(db,"settings","main"),snap=>{
+  settings=snap.exists()?{...defaults,...snap.data()}: {...defaults};
+  applySettings();loadSettingsForm();
+ },err=>{console.error(err);toast("Settings load नहीं हुईं: "+err.message)});
+}
+function loadSettingsForm(){
+ $("setName").value=settings.name||"";$("setTagline").value=settings.tagline||"";
+ $("setHeroTitle").value=settings.heroTitle||"";$("setHeroText").value=settings.heroText||"";
+ $("setTelegram").value=settings.telegram||"";
+ $("setVideoUrl").value=settings.backgroundVideoUrl||"";
+}
+function showTab(t){
+ $("appsPanel").classList.toggle("hidden",t!=="apps");$("settingsPanel").classList.toggle("hidden",t!=="settings");
+ $("tabApps").className=t==="apps"?"":"secondary";$("tabSettings").className=t==="settings"?"":"secondary";
+}
+$("tabApps").onclick=()=>showTab("apps");$("tabSettings").onclick=()=>showTab("settings");
+$("adminOpen").onclick=()=>{if(auth.currentUser?.uid===ADMIN_UID){open("adminModal");showTab("apps")}else open("loginModal")};
+$("loginBtn").onclick=async()=>{
+ const email=$("loginEmail").value.trim(),password=$("loginPass").value;
+ if(!email||!password){toast("Email और Password डालें।");return}
+ $("loginBtn").disabled=true;
+ try{
+  const result=await signInWithEmailAndPassword(auth,email,password);
+  if(result.user.uid!==ADMIN_UID){await signOut(auth);toast("यह अकाउंट Admin के लिए अधिकृत नहीं है।");return}
+  close("loginModal");open("adminModal");showTab("apps");$("loginPass").value="";
+ }catch(e){toast("Login असफल: "+e.message)}
+ finally{$("loginBtn").disabled=false}
+};
+$("logoutBtn").onclick=async()=>{await signOut(auth);close("adminModal");toast("Logout हो गया।")};
+onAuthStateChanged(auth,user=>{
+ if(user&&user.uid===ADMIN_UID){listenToData()}
+ else {if(stopAppsListener)stopAppsListener();if(stopSettingsListener)stopSettingsListener();listenToData();}
+});
+// Public data listeners are also started above; Firestore rules allow public read.
+listenToData();
+
+function readCompressedImage(file,maxWidth=400,quality=.72){
+ return new Promise((resolve,reject)=>{
+  if(!file)return resolve("");
+  if(!file.type.startsWith("image/"))return reject(new Error("कृपया image file चुनें।"));
+  const reader=new FileReader();
+  reader.onerror=()=>reject(new Error("Image पढ़ी नहीं जा सकी।"));
+  reader.onload=()=>{
+   const img=new Image();img.onerror=()=>reject(new Error("Image खुल नहीं सकी।"));
+   img.onload=()=>{
+    const scale=Math.min(1,maxWidth/img.width),canvas=document.createElement("canvas");
+    canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
+    canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+    resolve(canvas.toDataURL("image/jpeg",quality));
+   };img.src=reader.result;
+  };reader.readAsDataURL(file);
+ });
+}
+$("saveApk").onclick=async()=>{
+ if(auth.currentUser?.uid!==ADMIN_UID){toast("पहले Admin Login करें।");return}
+ const name=$("apkName").value.trim(),link=safeUrl($("apkLink").value.trim());
+ if(!name||!link){toast("APK Name और सही Download Link जरूरी है।");return}
+ const id=$("editId").value;
+ $("saveApk").disabled=true;
+ try{
+  let logo=editingLogo;
+  if($("apkLogo").files[0])logo=await readCompressedImage($("apkLogo").files[0],300,.65);
+  if(logo.length>700000)throw new Error("Logo बहुत बड़ा है। छोटी image चुनें।");
+  const item={name,link,logo,desc:$("apkDesc").value.trim(),size:$("apkSize").value.trim(),updatedAt:Date.now()};
+  if(id)await updateDoc(doc(db,"apps",id),item);
+  else await addDoc(collection(db,"apps"),{...item,createdAt:Date.now()});
+  clearApk();toast("APK Firebase में सेव हो गया। सभी मोबाइल पर दिखाई देगा।");
+ }catch(e){toast("Save नहीं हुआ: "+e.message)}
+ finally{$("saveApk").disabled=false}
+};
+function clearApk(){$("editId").value="";$("apkName").value="";$("apkLogo").value="";$("apkDesc").value="";$("apkSize").value="";$("apkLink").value="";editingLogo=""}
+$("clearApk").onclick=clearApk;
+$("saveSettings").onclick=async()=>{
+ if(auth.currentUser?.uid!==ADMIN_UID){toast("पहले Admin Login करें।");return}
+ const username=$("setTelegram").value.trim();
+ if(username&&!telegramUrl(username)){toast("सही Telegram username डालें, जैसे @amitstore");return}
+ $("saveSettings").disabled=true;
+ try{
+  let logo=settings.logo||"";
+  if($("setLogo").files[0])logo=await readCompressedImage($("setLogo").files[0],400,.7);
+  if(logo.length>700000)throw new Error("Website logo बहुत बड़ा है।");
+  const videoUrl=$("setVideoUrl").value.trim();
+  if(videoUrl&&!safeUrl(videoUrl))throw new Error("Background video का सही https:// URL डालें।");
+  const updated={name:$("setName").value.trim()||defaults.name,tagline:$("setTagline").value.trim(),heroTitle:$("setHeroTitle").value.trim(),heroText:$("setHeroText").value.trim(),telegram:username,logo,backgroundVideoUrl:videoUrl};
+  await setDoc(doc(db,"settings","main"),updated,{merge:true});
+  toast("Website settings और Background Video URL सभी visitors के लिए सेव हो गए।");
+  $("setLogo").value="";
+ }catch(e){toast("Settings सेव नहीं हुईं: "+e.message)}
+ finally{$("saveSettings").disabled=false}
+};
+function loadSharedVideo(url){
+ const v=$("bgVideo"),clean=safeUrl(url);
+ if(clean){
+  if(v.dataset.currentUrl!==clean){v.src=clean;v.dataset.currentUrl=clean;v.load();}
+  v.style.display="block";v.muted=true;v.play().catch(()=>{});
+ }else{v.pause();v.removeAttribute("src");v.dataset.currentUrl="";v.style.display="none";$("soundToggle").textContent="🔇 Sound Off";}
+}
+$("removeVideo").onclick=async()=>{
+ if(auth.currentUser?.uid!==ADMIN_UID){toast("पहले Admin Login करें।");return}
+ try{await setDoc(doc(db,"settings","main"),{backgroundVideoUrl:""},{merge:true});$("setVideoUrl").value="";toast("सभी visitors के लिए background video हटा दी गई।");}
+ catch(e){toast("Video नहीं हटी: "+e.message)}
+};
+$("soundToggle").onclick=()=>{const v=$("bgVideo");if(!v.getAttribute("src")){toast("पहले Admin Dashboard में Background Video URL सेव करें।");return}v.muted=false;v.volume=.8;v.play().then(()=>$("soundToggle").textContent="🔊 Sound On").catch(()=>{v.muted=true;toast("Sound चालू करने के लिए दोबारा बटन दबाएं।")})};
+$("year").textContent=new Date().getFullYear();
+loadSharedVideo(settings.backgroundVideoUrl||"");
+</script>
+</body>
+</html>
